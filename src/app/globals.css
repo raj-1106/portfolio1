@@ -219,6 +219,15 @@ html {
 }
 
 /* ============================================================
+   Projects section — GitHub CTA link hover
+   ============================================================ */
+
+.projects-github-link:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* ============================================================
    Typing cursor blink
    ============================================================ */
 
