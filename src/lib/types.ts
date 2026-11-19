@@ -3,8 +3,8 @@ export interface ProjectMeta {
   slug: string;
   description: string;
   tags: string[];
-  chain: 'svm' | 'evm';
-  evmChain?: 'sepolia' | 'mainnet' | 'amoy';
+  chain: 'svm' | 'evm' | 'near';
+  evmChain?: 'sepolia' | 'mainnet' | 'amoy' | 'monad';
   techStack: string[];
   status: 'live' | 'in-progress' | 'archived' | 'completed';
   liveUrl?: string;
@@ -22,6 +22,6 @@ export interface LiveState {
   error: string | null;
 }
 
-export type ChainFilter = 'all' | 'svm' | 'evm';
+export type ChainFilter = 'all' | 'svm' | 'evm' | 'near';
 
 export type NodeStatus = 'live' | 'in-progress' | 'archived' | 'completed';

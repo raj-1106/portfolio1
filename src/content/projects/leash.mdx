@@ -1,0 +1,32 @@
+---
+title: 'Leash'
+slug: 'leash'
+description: 'On-chain security kernel for AI agents on NEAR: a keyless agent account with contract-enforced spending limits and an NFT supervisor.'
+tags: ['Security', 'AI Agents', 'NFT']
+chain: 'near'
+techStack: ['Rust', 'NEAR', 'NEP-171', 'TypeScript', 'Docker']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/Leash'
+liveUrl: 'https://leash-near.vercel.app'
+---
+
+## Overview
+
+An AI agent that can spend needs a key, and a key held by an LLM can be leaked or talked out of the agent. Leash gives the agent a budget instead of a wallet. Built solo for NEAR Hackathon 2026 (Security + NFTs tracks). Testnet only, not audited.
+
+## How it works
+
+- **Born keyless:** the agent account is created in one atomic transaction with zero full-access keys, so nobody can take it over later.
+- **One scoped key:** the agent holds a single function-call key that can only call `spend()`.
+- **Limits in the contract:** per-transaction cap, rolling 24-bucket period cap, recipient allowlist and a storage balance floor. A bad spend reverts on-chain.
+- **NFT supervisor:** a single-supply NEP-171 NFT owns the account. The holder can pause or tighten limits instantly; loosening or withdrawing is timelocked.
+- **Public verification:** `leash verify` checks keys, NFT and deployed code hash against a reproducible release.
+
+## Results
+
+- 80 tests: 7 unit, 31 integration (NEAR sandbox), 42 verifier and parity tests.
+- Mutation run catches 14 of 14 mutants.
+- Docker build reproduces identical wasm hashes across two clean clones.
+- On testnet, an over-cap spend and a non-allowlisted recipient are both rejected by the contract.
+- A successful `spend()` costs about 4.39 TGas; a reverted one about 1.59 TGas.

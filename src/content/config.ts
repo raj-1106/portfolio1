@@ -31,17 +31,6 @@ export const RPC_POLL_INTERVAL = 60_000;   // 60s — client-side polling
 
 export const projects: ProjectMeta[] = [
   {
-    title: 'RoomieSplit',
-    slug: 'roomiesplit',
-    description: 'On-chain expense splitting and settlement protocol for shared living costs.',
-    tags: ['DeFi', 'Consumer', 'Payments'],
-    chain: 'svm',
-    techStack: ['Rust', 'Anchor 0.31.1', 'Solana', 'React', 'TypeScript'],
-    status: 'live',
-    repoUrl: 'https://github.com/raj-1106/roomiesplit',
-    liveUrl: 'https://roomiesplit1.netlify.app/'
-  },
-  {
     title: 'Lending Protocol',
     slug: 'lending-protocol',
     description: 'Collateralized lending with automated liquidation based on real-time oracle price feeds.',
@@ -66,16 +55,27 @@ export const projects: ProjectMeta[] = [
     diagramType: 'amm-graph',
   },
   {
-    title: 'Proof of Touch Grass',
-    slug: 'proof-of-touch-grass',
-    description: 'EVM-based attestation contract for real-world activity verification.',
-    tags: ['Social', 'Attestation', 'EVM'],
-    chain: 'evm',
-    evmChain: 'sepolia',
-    techStack: ['Solidity', 'Hardhat', 'Ethers.js', 'React'],
+    title: 'Leash',
+    slug: 'leash',
+    description: 'On-chain security kernel for AI agents on NEAR: a keyless agent account with contract-enforced spending limits and an NFT supervisor.',
+    tags: ['Security', 'AI Agents', 'NFT'],
+    chain: 'near',
+    techStack: ['Rust', 'NEAR', 'NEP-171', 'TypeScript', 'Docker'],
     status: 'live',
-    repoUrl: 'https://github.com/raj-1106/proof-of-touch-grass',
-    liveUrl: 'https://proof-of-touchgrass.netlify.app',
+    repoUrl: 'https://github.com/raj-1106/Leash',
+    liveUrl: 'https://leash-near.vercel.app',
+  },
+  {
+    title: 'NoTell',
+    slug: 'notell',
+    description: 'Parametric liquidation insurance on Monad where claims are Groth16 zero-knowledge proofs generated in the browser and verified on-chain.',
+    tags: ['ZK', 'Insurance', 'DeFi', 'EVM'],
+    chain: 'evm',
+    evmChain: 'monad',
+    techStack: ['Solidity', 'Foundry', 'Circom', 'snarkjs', 'React'],
+    status: 'live',
+    repoUrl: 'https://github.com/raj-1106/NoTell',
+    liveUrl: 'https://no-tell.vercel.app',
   },
   {
     title: 'ERC-4626 Inflation Attack',
@@ -85,7 +85,7 @@ export const projects: ProjectMeta[] = [
     chain: 'evm',
     techStack: ['Solidity', 'Foundry', 'Fuzzing'],
     status: 'completed',
-    repoUrl: 'https://github.com/raj-1106/erc-4626-inflation-attack',
+    repoUrl: 'https://github.com/raj-1106/ERC-4626-inflation_attack',
     diagramType: 'inflation-attack-comparison',
   },
 ];
@@ -97,20 +97,10 @@ export const rpcAllowlist: Record<string, {
   programId: string;
   rpcEndpoint: string;
 }> = {
-   'roomiesplit': {
-    chain: 'svm',
-    programId: 'BzEpHaoaEGSQwnFbSv8gVwpxh4tQBn2WS1pDTjUMbc3c',
-    rpcEndpoint: 'https://api.devnet.solana.com',
-   },
    'lending-protocol': {
     chain: 'svm',
     programId: '4mLbRVccVFXDkcGDBApraUxXVUfJoTUMg4gd4EBjQVuQ',
     rpcEndpoint: 'https://api.devnet.solana.com',
-   },
-   'proof-of-touch-grass': {
-    chain: 'evm',
-    programId: '0x431Fb77991919b47D7f54f18d393490707819561',
-    rpcEndpoint: 'https://eth-sepolia.g.alchemy.com/v2/OOIMS_hWS2oBIZXbMyjTG',
    },
    'dex': {
     chain: 'evm',

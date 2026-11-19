@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ProjectMeta } from '@/lib/types';
 
-type ChainOption = 'all' | 'svm' | 'evm';
+type ChainOption = 'all' | 'svm' | 'evm' | 'near';
 
 export function ChainFilter({
   projects,
@@ -21,12 +21,13 @@ export function ChainFilter({
     all: projects.length,
     svm: projects.filter((p) => p.chain === 'svm').length,
     evm: projects.filter((p) => p.chain === 'evm').length,
+    near: projects.filter((p) => p.chain === 'near').length,
   };
 
   return (
     <div>
       <div role="tablist" style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem' }}>
-        {(['all', 'svm', 'evm'] as const).map((option) => (
+        {(['all', 'svm', 'evm', 'near'] as const).map((option) => (
           <button
             key={option}
             role="tab"

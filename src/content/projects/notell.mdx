@@ -1,0 +1,28 @@
+---
+title: 'NoTell'
+slug: 'notell'
+description: 'Parametric liquidation insurance on Monad where claims are Groth16 zero-knowledge proofs generated in the browser and verified on-chain.'
+tags: ['ZK', 'Insurance', 'DeFi', 'EVM']
+chain: 'evm'
+evmChain: 'monad'
+techStack: ['Solidity', 'Foundry', 'Circom', 'snarkjs', 'React']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/NoTell'
+liveUrl: 'https://no-tell.vercel.app'
+---
+
+## Overview
+
+Buying cover against liquidation on a public lending market advertises how leveraged you are. NoTell is a parametric liquidation insurance protocol on Monad testnet whose claims are backed by a Groth16 ZK-SNARK proving a committed shortfall is non-zero against an oracle commitment.
+
+## How it works
+
+- **Contracts:** `PolicyRegistry` (policy lifecycle, oracle commitments), `InsurancePool` (LP capital, claim verification, payout), `ClaimVerifier` (Groth16 adapter), `CREBridge` (Chainlink receiver).
+- **Proofs:** a Circom circuit; the proof is generated in the browser with snarkjs/WASM and verified on-chain via alt_bn128 pairings.
+- **Holding period:** 288,000 blocks (about 25 hours at Monad's ~309ms block time) blocks instant claims.
+- **Indexing:** Envio indexer tracks policy, pool and claim state.
+
+## Limits
+
+This is a hackathon V1. The lending market is simulated (`MockComptroller`), and commitment inputs are emitted in events, so position privacy is not delivered yet. See `ATTACK_SURFACE.md` in the repo.
