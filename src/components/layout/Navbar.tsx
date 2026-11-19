@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navItems, siteConfig } from '@/content/config';
 import { useMotionPreference } from '@/components/common/ReducedMotionContext';
+import { toast } from '@/components/fx/FxToaster';
 import { ResumeModal } from '@/components/resume/ResumeModal';
 
 /**
@@ -84,6 +85,13 @@ export function Navbar() {
       >
         <Link
           href="/"
+          onClick={(e) => {
+            const el = e.currentTarget;
+            el.classList.remove('logo-glitch');
+            void el.offsetWidth; // restart the animation on repeat clicks
+            el.classList.add('logo-glitch');
+            toast('Reentrancy attempt detected. The guard says no.');
+          }}
           style={{
             color: 'var(--text-primary)',
             fontWeight: 600,

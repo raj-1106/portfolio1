@@ -5,7 +5,7 @@ describe('initConsoleEasterEgg', () => {
   it('logs the easter egg messages (main case)', () => {
     const spy = vi.spyOn(console, 'log').mockImplementation(() => {});
     initConsoleEasterEgg();
-    expect(spy).toHaveBeenCalledTimes(2);
+    expect(spy).toHaveBeenCalledTimes(5);
     spy.mockRestore();
   });
 

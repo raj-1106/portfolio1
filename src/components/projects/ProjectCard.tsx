@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/Card';
@@ -33,9 +34,28 @@ const statusLabelMap = {
  */
 export function ProjectCard({ project }: ProjectCardProps) {
   const reduced = useMotionPreference();
+  const [flipped, setFlipped] = useState(false);
+  const frontToggle = useRef<HTMLButtonElement>(null);
+  const backToggle = useRef<HTMLButtonElement>(null);
+  const results = project.results;
+  const canFlip = !!results?.length && !reduced;
+
+  function toggle(next: boolean) {
+    setFlipped(next);
+    // keep keyboard focus on a visible control after the flip
+    setTimeout(() => (next ? backToggle : frontToggle).current?.focus(), 0);
+  }
 
   return (
-    <motion.div variants={fadeInUp(reduced)}>
+    <motion.div variants={fadeInUp(reduced)} style={{ perspective: '1200px' }}>
+      <motion.div
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        onHoverStart={() => canFlip && setFlipped(true)}
+        onHoverEnd={() => setFlipped(false)}
+        style={{ display: 'grid', height: '100%', transformStyle: 'preserve-3d' }}
+      >
+      <div style={{ gridArea: '1 / 1', backfaceVisibility: 'hidden' }} inert={flipped}>
       <Card as="article" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <div
           style={{
@@ -66,20 +86,41 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           </div>
 
-          <span
-            style={{
-              fontSize: '0.675rem',
-              fontFamily: 'var(--font-mono)',
-              color: 'var(--text-secondary)',
-              backgroundColor: 'var(--bg-elevated)',
-              padding: '0.2rem 0.6rem',
-              borderRadius: 'var(--radius)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-            }}
-          >
-            {project.chain}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            {canFlip && (
+              <button
+                ref={frontToggle}
+                onClick={() => toggle(true)}
+                aria-label={`Show test results for ${project.title}`}
+                style={{
+                  fontSize: '0.675rem',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--accent)',
+                  background: 'none',
+                  border: '1px solid var(--line)',
+                  borderRadius: 'var(--radius)',
+                  padding: '0.15rem 0.5rem',
+                  cursor: 'pointer',
+                }}
+              >
+                ✓ tests
+              </button>
+            )}
+            <span
+              style={{
+                fontSize: '0.675rem',
+                fontFamily: 'var(--font-mono)',
+                color: 'var(--text-secondary)',
+                backgroundColor: 'var(--bg-elevated)',
+                padding: '0.2rem 0.6rem',
+                borderRadius: 'var(--radius)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+              }}
+            >
+              {project.chain}
+            </span>
+          </div>
         </div>
 
         {rpcAllowlist[project.slug] && (
@@ -155,6 +196,53 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Link>
 
       </Card>
+      </div>
+
+      {canFlip && (
+        <div
+          inert={!flipped}
+          aria-hidden={!flipped}
+          style={{
+            gridArea: '1 / 1',
+            backfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            backgroundColor: 'var(--bg-primary)',
+            border: '1px solid var(--accent)',
+            borderRadius: 'var(--radius)',
+            padding: '1.5rem',
+            display: 'flex',
+            flexDirection: 'column',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.8rem',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <span style={{ color: 'var(--text-secondary)' }}>$ {project.title.toLowerCase()} --verify</span>
+            <button
+              ref={backToggle}
+              onClick={() => toggle(false)}
+              aria-label={`Back to ${project.title}`}
+              style={{ fontFamily: 'inherit', fontSize: '0.675rem', color: 'var(--text-secondary)', background: 'none', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: '0.15rem 0.5rem', cursor: 'pointer' }}
+            >
+              ↺ back
+            </button>
+          </div>
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
+            {results!.map((line) => (
+              <li key={line} style={{ color: line.includes('REVERTED') ? 'var(--node-archived)' : 'var(--node-live)' }}>
+                {line.includes('REVERTED') ? '✗' : '✓'} <span style={{ color: 'var(--text-primary)' }}>{line}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={`/projects/${project.slug}`}
+            style={{ color: 'var(--accent)', fontWeight: 500, marginTop: '1rem' }}
+          >
+            View Case Study →
+          </Link>
+        </div>
+      )}
+      </motion.div>
     </motion.div>
   );
 }

@@ -4,6 +4,7 @@ import { FilteredProjects } from '@/components/projects/FilteredProjects';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { NodeDivider } from '@/components/ui/NodeDivider';
 import { projects, siteConfig } from '@/content/config';
+import { CountUpStat } from '@/components/ui/CountUpStat';
 import { ExperienceList } from '@/components/experience/ExperienceList';
 
 export default function Home() {
@@ -31,6 +32,11 @@ export default function Home() {
               DeFi protocols and on-chain applications across Solana and EVM. Two chains, zero
               interoperability between them, entirely on purpose for now.
             </p>
+            <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+              <CountUpStat value={147} label="tests passing across projects" />
+              <CountUpStat value={projects.length} label="projects shipped" />
+              <CountUpStat value={14} label="of 14 mutants caught (Leash)" />
+            </div>
             <FilteredProjects projects={projects} />
 
             {/* ── GitHub CTA ── */}

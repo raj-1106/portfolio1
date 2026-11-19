@@ -9,6 +9,7 @@ export interface ProjectMeta {
   status: 'live' | 'in-progress' | 'archived' | 'completed';
   liveUrl?: string;
   repoUrl: string;
+  results?: string[];
   rpcEndpoint?: string;
   programId?: string;
   diagramType?: 'liquidation-flow' | 'amm-graph' | 'lp-collateral-cpi' | 'inflation-attack-comparison';

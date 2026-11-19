@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TypingEffect } from '@/components/hero/TypingEffect';
+import { RetryTyping } from '@/components/hero/RetryTyping';
+import { ResumeModal } from '@/components/resume/ResumeModal';
 import { siteConfig, taglines } from '@/content/config';
 import { useMotionPreference } from '@/components/common/ReducedMotionContext';
 
@@ -76,12 +77,7 @@ export function HeroSection() {
             minHeight: '3.2em', // reserve space, avoid layout shift
           }}
         >
-          <TypingEffect
-            text={taglines[0]}
-            speed={22} // faster than a "savor this" pace — this is meant to resolve quickly
-            delay={400}
-            onComplete={() => setLine1Done(true)}
-          />
+          <RetryTyping text={taglines[0]} onComplete={() => setLine1Done(true)} />
         </p>
 
         {(line1Done || reducedMotion) && (
@@ -149,6 +145,7 @@ export function HeroSection() {
           >
             Get in Touch
           </a>
+          <ResumeModal variant="hero" />
         </div>
       </div>
     </section>

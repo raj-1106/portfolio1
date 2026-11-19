@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { ReducedMotionProvider } from '@/components/common/ReducedMotionContext';
 import { ConsoleEasterEgg } from '@/components/common/ConsoleEasterEgg';
+import { CursorTrail } from '@/components/fx/CursorTrail';
+import { FxToaster } from '@/components/fx/FxToaster';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
@@ -43,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body suppressHydrationWarning>
         <ReducedMotionProvider>
           <ConsoleEasterEgg />
+          <CursorTrail />
+          <FxToaster />
           <Navbar />
           <main>{children}</main>
           <Footer />

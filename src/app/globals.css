@@ -297,3 +297,19 @@ html {
     padding: 3rem 0;
   }
 }
+
+/* ============================================================
+   Logo "reentrancy attack" glitch (Navbar logo click)
+   ============================================================ */
+.logo-glitch {
+  animation: logo-glitch 0.6s steps(2, end) 1;
+}
+
+@keyframes logo-glitch {
+  0%   { transform: translate(0, 0); text-shadow: none; }
+  20%  { transform: translate(-3px, 1px); text-shadow: 2px 0 var(--accent), -2px 0 var(--node-completed); }
+  40%  { transform: translate(3px, -1px); text-shadow: -2px 0 var(--accent), 2px 0 var(--node-completed); }
+  60%  { transform: translate(-2px, 0); text-shadow: 2px 0 var(--accent); }
+  80%  { transform: translate(2px, 1px); text-shadow: -2px 0 var(--node-completed); }
+  100% { transform: translate(0, 0); text-shadow: none; }
+}

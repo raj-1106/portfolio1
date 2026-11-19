@@ -1,5 +1,6 @@
 
 import Link from 'next/link';
+import { GasRetryButton } from '@/components/fx/GasRetryButton';
 
 export default function NotFound() {
   return (
@@ -31,7 +32,7 @@ export default function NotFound() {
       </div>
 
       <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
-        404
+        404 · Transaction reverted
       </h1>
       
       <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', maxWidth: '400px' }}>
@@ -53,6 +54,8 @@ export default function NotFound() {
       >
         Return to Safety
       </Link>
+
+      <GasRetryButton />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { siteConfig } from '@/content/config';
 import { NodeDivider } from '@/components/ui/NodeDivider';
 
@@ -32,6 +33,25 @@ const socialLinks = [
     ),
   },
 ];
+
+// Block counter: one "block" every 12s since the first commit of the portfolio.
+const GENESIS = Date.UTC(2026, 0, 1);
+const BLOCK_MS = 12_000;
+
+function BlockHeight() {
+  const [height, setHeight] = useState<number | null>(null);
+  useEffect(() => {
+    const update = () => setHeight(Math.floor((Date.now() - GENESIS) / BLOCK_MS));
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span title="One block every 12 seconds since 1 Jan 2026">
+      block #{height === null ? '—' : height.toLocaleString()}
+    </span>
+  );
+}
 
 /**
  * Footer with NodeDivider, social links, and secondary text.
@@ -99,6 +119,17 @@ export function Footer() {
           }}
         >
           Built without a design system, mostly on purpose. Bugs are load-bearing until proven otherwise.
+        </p>
+        <p
+          style={{
+            marginTop: '0.5rem',
+            fontSize: '0.7rem',
+            fontFamily: 'var(--font-mono)',
+            color: 'var(--text-secondary)',
+            opacity: 0.6,
+          }}
+        >
+          Not audited. Use at your own risk, like all my other contracts. · <BlockHeight />
         </p>
       </div>
     </footer>
