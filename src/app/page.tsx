@@ -33,7 +33,6 @@ export default function Home() {
               interoperability between them, entirely on purpose for now.
             </p>
             <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
-              <CountUpStat value={147} label="tests passing across projects" />
               <CountUpStat value={projects.length} label="projects shipped" />
               <CountUpStat value={14} label="of 14 mutants caught (Leash)" />
             </div>

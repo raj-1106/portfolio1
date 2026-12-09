@@ -1,0 +1,28 @@
+---
+title: 'DarwinDesk'
+slug: 'darwindesk'
+description: 'Fleet of rule-based trading agents that sell risk signals over x402 on Hedera, logged to HCS and capped on-chain by a Uniswap v4 hook.'
+tags: ['Trading Agents', 'DeFi', 'Uniswap v4']
+chain: 'evm'
+evmChain: 'sepolia'
+techStack: ['Solidity', 'Uniswap v4', 'Hedera', 'x402', 'TypeScript']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/darwindesk'
+liveUrl: 'https://darwin-desk-1.vercel.app'
+---
+
+## Overview
+
+Trading agents need limits the agent cannot argue with. DarwinDesk runs a small fleet of rule-based agents that sell risk signals over x402 on Hedera, record every event on a Hedera Consensus Service topic, and are bounded on-chain by a Uniswap v4 hook. Agents that fail are pruned and new ones spawn. Testnet only, no real funds, no audit. Built as a team; the frontend lives in a teammate's repo.
+
+## How it works
+
+- **Hook:** `AgentGuardHook` enforces a per-swap cap, a rolling 24h limit, a trusted router, EIP-712 signed agent authorization, a volatility circuit breaker and permanent pruning.
+- **Evidence:** on Sepolia an allowed swap succeeded and an over-cap swap reverted with `AgentCapExceeded`.
+- **Ledger:** HCS is the canonical log and SQLite is only a cache. Agent P&L uses bigint micro-USDC, no floats.
+- **Server:** an Express service sells signals over x402 and runs the spawn and prune controller.
+
+## Limits
+
+The agents are rule-based, with no LLM. ENS names are planned and not registered. The x402 revenue in the log is from a self-funded smoke test, not outside users.

@@ -1,0 +1,27 @@
+---
+title: 'Stipend'
+slug: 'stipend'
+description: 'Spending-guard vault for AI agents on X Layer: a policy circuit rules every spend Allowed, Held or Denied, and the vault re-checks the hard limits itself.'
+tags: ['Security', 'AI Agents', 'DeFi']
+chain: 'evm'
+techStack: ['Solidity', 'Foundry', 'TapeOut', 'TypeScript', 'Next.js']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/Stipend'
+liveUrl: 'https://stipend-one.vercel.app'
+---
+
+## Overview
+
+An agent that pays for things usually gets a wallet key, and a leaked or tricked agent empties the wallet. Stipend gives the agent a vault with a budget instead. Live on X Layer mainnet, unaudited MVP.
+
+## How it works
+
+- **Budget, not keys:** the owner sets a per-spend cap, a rolling 24h cap, an "ask me above" limit, a balance floor and a recipient list. The agent key can only call `spend()`.
+- **Three verdicts:** a TapeOut circuit returns Allowed, Held for the owner, or Denied for each request.
+- **Defence in depth:** the vault re-checks the hard limits and does not trust the circuit alone.
+- **Public check:** all 128 circuit outputs read from mainnet match the published rules.
+
+## Limits
+
+Native OKB only, fixed owner and agent keys, and no outside users yet. The demo agent is a script, not an AI model.

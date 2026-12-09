@@ -1,0 +1,26 @@
+---
+title: 'Namesake'
+slug: 'namesake'
+description: 'Watches new Solana tokens for a creator''s name and lets them publicly disown fakes onchain, so a fan can check a coin before buying.'
+tags: ['Security', 'Social', 'Blinks']
+chain: 'svm'
+techStack: ['TypeScript', 'Next.js', 'Solana', 'SQLite', 'AWS']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/Namesake'
+liveUrl: 'https://whosknocking.vercel.app'
+---
+
+## Overview
+
+Anyone can launch a coin with your name on it in minutes, and the person impersonated often finds out late. Namesake tells the creator, and lets them sign a public statement that the coin is not theirs.
+
+## How it works
+
+- **Creator:** registers a name, tickers and X handle, sees matching new coins, and disowns them with a signed memo transaction.
+- **Fan:** pastes a coin address and reads the disown, no wallet needed. A Solana Blink exposes the same data.
+- **Trust is stated:** a disown shows as Unverified until the creator's X post of the wallet is checked by hand.
+
+## Limits
+
+Live on mainnet-beta, but only the developer's own demo coin has been disowned. No outside creator has used it yet, and "not disowned" never means safe.

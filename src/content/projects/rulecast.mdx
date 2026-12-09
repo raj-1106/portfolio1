@@ -1,0 +1,27 @@
+---
+title: 'RuleCast'
+slug: 'rulecast'
+description: 'Turns a tweet into a prediction market with a fixed question, source and deadline, then settles it against that source on Solana.'
+tags: ['Prediction Markets', 'AI', 'DeFi']
+chain: 'svm'
+techStack: ['TypeScript', 'Next.js', 'Solana', 'pm-AMM', 'Gemini']
+status: 'live'
+depth: 'full'
+repoUrl: 'https://github.com/raj-1106/RuleCast'
+liveUrl: 'https://32.236.133.192.sslip.io/'
+---
+
+## Overview
+
+Small questions about public facts are too small for big platforms, so people run them on trust with vague rules. RuleCast fixes the rules before anyone trades and keeps every decision checkable. Solana devnet, mock USDC.
+
+## How it works
+
+- **Draft:** Gemini drafts a spec (question, YES and NO rules, allowlisted source, deadline) from a tweet or article.
+- **Trade:** the market runs on pm-AMM, so it has a price from the moment it opens.
+- **Resolve:** the server settles against the named source and writes each decision to a hash-chained audit log, anchored on Solana.
+- **Run checks:** anyone can re-verify the spec, saved page and audit log in their browser.
+
+## Limits
+
+Audit log is tamper-evident, not trustless, and one server wallet resolves every market. One known resolution quoted a source that does not support the verdict. Devnet only, no audit.
