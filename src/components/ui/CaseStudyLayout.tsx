@@ -26,6 +26,21 @@ export function CaseStudyLayout({ children }: { children: ReactNode }) {
         }
         .case-study-content p {
           color: var(--text-secondary);
+          margin-bottom: 1rem;
+          line-height: 1.7;
+        }
+        .case-study-content ul,
+        .case-study-content ol {
+          color: var(--text-secondary);
+          margin: 0 0 1rem 1.5rem;
+          line-height: 1.7;
+        }
+        .case-study-content li {
+          margin-bottom: 0.5rem;
+        }
+        .case-study-content p a,
+        .case-study-content li a {
+          text-decoration: underline;
         }
       `}</style>
     </>

@@ -3,10 +3,10 @@ import { getProjectBySlug, getProjectSlugs } from './mdx';
 
 describe('mdx content loading', () => {
   it('loads a real project\'s frontmatter and body (main case)', () => {
-    const result = getProjectBySlug('dex');
+    const result = getProjectBySlug('notell');
     expect(result).not.toBeNull();
     expect(result?.meta.chain).toBe('evm');
-    expect(result?.content).toContain('real design gotcha');
+    expect(result?.content).toContain('Groth16');
   });
 
   it('returns null for a slug with no matching file (edge case)', () => {
