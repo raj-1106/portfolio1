@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useMotionPreference } from '@/components/common/ReducedMotionContext';
 
 interface TypingEffectProps {
@@ -24,8 +24,20 @@ export function TypingEffect({ text, speed = 50, delay = 0, onComplete }: Typing
   const charIndex = useRef(0);
   const lastTimestamp = useRef(0);
 
-  const animate = useCallback(
-    (timestamp: number) => {
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  });
+
+  useEffect(() => {
+    if (reduced) {
+      onCompleteRef.current?.();
+      return;
+    }
+
+    let rafId = 0;
+
+    function animate(timestamp: number) {
       if (!lastTimestamp.current) lastTimestamp.current = timestamp;
 
       const elapsed = timestamp - lastTimestamp.current;
@@ -36,33 +48,26 @@ export function TypingEffect({ text, speed = 50, delay = 0, onComplete }: Typing
 
         if (charIndex.current <= text.length) {
           setDisplayedText(text.slice(0, charIndex.current));
-          requestAnimationFrame(animate);
+          rafId = requestAnimationFrame(animate);
         } else {
           setIsComplete(true);
-          onComplete?.();
+          onCompleteRef.current?.();
         }
       } else {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       }
-    },
-    [text, speed],
-  );
-
-  useEffect(() => {
-    if (reduced) {
-      setDisplayedText(text);
-      setIsComplete(true);
-      onComplete?.();
-      return;
     }
 
     const timer = setTimeout(() => {
       setHasStarted(true);
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     }, delay);
 
-    return () => clearTimeout(timer);
-  }, [reduced, text, delay, animate]);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [reduced, text, delay, speed]);
 
   if (reduced) {
     return (

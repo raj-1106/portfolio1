@@ -3,7 +3,6 @@
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { useMotionPreference } from '@/components/common/ReducedMotionContext';
-import { scaleOnHover } from '@/styles/animations';
 
 interface CardProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   children: ReactNode;

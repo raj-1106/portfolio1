@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { TypingEffect } from './TypingEffect';
 import { useMotionPreference } from '@/components/common/ReducedMotionContext';
 
-const FAIL = 'Error: tagline reverted (out of gas). Retrying with higher gas…';
+const FAIL = 'reverted: out of gas, retrying…';
 
 type Phase = 'fail' | 'erase' | 'real';
 
@@ -28,7 +28,7 @@ export function RetryTyping({ text, onComplete }: { text: string; onComplete?: (
       i += step;
       setShown(FAIL.slice(0, i));
       if (phase === 'fail' && i >= FAIL.length) {
-        timers.push(setTimeout(() => setPhase('erase'), 700));
+        timers.push(setTimeout(() => setPhase('erase'), 250));
       } else if (phase === 'erase' && i <= 0) {
         setPhase('real');
       } else {

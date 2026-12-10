@@ -29,11 +29,10 @@ export default function Home() {
           <section id="projects" className="section">
             <h2 style={{ marginBottom: '0.5rem' }}>Projects</h2>
             <p style={{ marginBottom: '1.5rem', fontSize: '0.875rem' }}>
-              DeFi protocols and on-chain applications across Solana and EVM. Two chains, zero
-              interoperability between them, entirely on purpose for now.
+              DeFi protocols and on-chain applications across Solana, EVM and NEAR.
             </p>
             <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
-              <CountUpStat value={projects.length} label="projects shipped" />
+              <CountUpStat value={projects.length} label="projects built" />
               <CountUpStat value={14} label="of 14 mutants caught (Leash)" />
             </div>
             <FilteredProjects projects={projects} />
@@ -51,7 +50,7 @@ export default function Home() {
                 gap: '0.75rem',
               }}
             >
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: 0 }}>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
                 More contracts, experiments, and audit PoCs live on GitHub.
               </p>
               <a

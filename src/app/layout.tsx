@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     template: '%s | Raj',
   },
   description:
-    'Blockchain developer building DeFi protocols, on-chain applications, and enterprise distributed ledger solutions across SVM and EVM.',
+    'Blockchain developer building DeFi protocols, on-chain applications, and enterprise distributed ledger solutions across Solana, EVM and NEAR.',
   openGraph: {
     title: 'Raj - Blockchain Developer',
     description:
-      'Building DeFi protocols and on-chain applications across SVM and EVM.',
+      'Building DeFi protocols and on-chain applications across Solana, EVM and NEAR.',
     type: 'website',
   },
 };

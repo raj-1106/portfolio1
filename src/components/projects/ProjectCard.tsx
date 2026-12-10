@@ -51,8 +51,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        onHoverStart={() => canFlip && setFlipped(true)}
-        onHoverEnd={() => setFlipped(false)}
         style={{ display: 'grid', height: '100%', transformStyle: 'preserve-3d' }}
       >
       <div style={{ gridArea: '1 / 1', backfaceVisibility: 'hidden' }} inert={flipped}>
@@ -93,7 +91,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 onClick={() => toggle(true)}
                 aria-label={`Show test results for ${project.title}`}
                 style={{
-                  fontSize: '0.675rem',
+                  fontSize: '0.75rem',
                   fontFamily: 'var(--font-mono)',
                   color: 'var(--accent)',
                   background: 'none',
@@ -101,6 +99,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   borderRadius: 'var(--radius)',
                   padding: '0.15rem 0.5rem',
                   cursor: 'pointer',
+                  minHeight: '44px',
+                  minWidth: '44px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
                 ✓ tests
@@ -108,7 +111,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             )}
             <span
               style={{
-                fontSize: '0.675rem',
+                fontSize: '0.75rem',
                 fontFamily: 'var(--font-mono)',
                 color: 'var(--text-secondary)',
                 backgroundColor: 'var(--bg-elevated)',
@@ -118,7 +121,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 letterSpacing: '0.05em',
               }}
             >
-              {project.chain}
+              {project.chainLabel ?? (project.evmChain ? `${project.chain} · ${project.evmChain}` : project.chain)}
             </span>
           </div>
         </div>
@@ -151,6 +154,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.description}
         </p>
 
+        {reduced && !!results?.length && (
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+            {results.map((line) => (
+              <li key={line} style={{ color: line.includes('REVERTED') ? 'var(--node-archived)' : 'var(--node-live)' }}>
+                {line.includes('REVERTED') ? '✗' : '✓'} <span style={{ color: 'var(--text-primary)' }}>{line}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div
           style={{
             display: 'flex',
@@ -163,7 +176,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span
               key={tech}
               style={{
-                fontSize: '0.7rem',
+                fontSize: '0.75rem',
                 fontFamily: 'var(--font-mono)',
                 color: 'var(--text-secondary)',
                 border: '1px solid var(--line)',
@@ -222,7 +235,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               ref={backToggle}
               onClick={() => toggle(false)}
               aria-label={`Back to ${project.title}`}
-              style={{ fontFamily: 'inherit', fontSize: '0.675rem', color: 'var(--text-secondary)', background: 'none', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: '0.15rem 0.5rem', cursor: 'pointer' }}
+              style={{ fontFamily: 'inherit', fontSize: '0.75rem', color: 'var(--text-secondary)', background: 'none', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: '0.15rem 0.5rem', cursor: 'pointer', minHeight: '44px', minWidth: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
             >
               ↺ back
             </button>

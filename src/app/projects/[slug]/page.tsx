@@ -13,18 +13,6 @@ const LiquidationFlowDiagram = dynamic(
   () => import('@/components/diagrams/LiquidationFlowDiagram').then((mod) => mod.LiquidationFlowDiagram)
 );
 
-const AMMGraphDiagram = dynamic(
-  () => import('@/components/diagrams/AMMGraphDiagram').then((mod) => mod.AMMGraphDiagram)
-);
-
-const InflationAttackComparison = dynamic(
-  () => import('@/components/diagrams/InflationAttackComparison').then((mod) => mod.InflationAttackComparison)
-);
-
-const LpCollateralCpiDiagram = dynamic(
-  () => import('@/components/diagrams/LpCollateralCpiDiagram').then((mod) => mod.LpCollateralCpiDiagram)
-);
-
 
 // Generate static params for all projects
 export function generateStaticParams() {
@@ -126,7 +114,7 @@ export default async function ProjectPage({
           {/* Chain tag */}
           <span
             style={{
-              fontSize: '0.675rem',
+              fontSize: '0.75rem',
               fontFamily: 'var(--font-mono)',
               color: 'var(--text-secondary)',
               backgroundColor: 'var(--bg-elevated)',
@@ -136,8 +124,7 @@ export default async function ProjectPage({
               letterSpacing: '0.05em',
             }}
           >
-            {project.chain}
-            {project.evmChain ? ` · ${project.evmChain}` : ''}
+            {project.chainLabel ?? (project.evmChain ? `${project.chain} · ${project.evmChain}` : project.chain)}
           </span>
         </div>
 
@@ -223,27 +210,6 @@ export default async function ProjectPage({
           <>
             <NodeDivider dotPosition="none" />
             <LiquidationFlowDiagram />
-          </>
-        )}
-
-        {project.diagramType === 'amm-graph' && (
-          <>
-            <NodeDivider dotPosition="none" />
-            <AMMGraphDiagram />
-          </>
-        )}
-
-        {project.diagramType === 'inflation-attack-comparison' && (
-          <>
-            <NodeDivider dotPosition="none" />
-            <InflationAttackComparison />
-          </>
-        )}
-
-        {project.diagramType === 'lp-collateral-cpi' && (
-          <>
-            <NodeDivider dotPosition="none" />
-            <LpCollateralCpiDiagram />
           </>
         )}
       </article>

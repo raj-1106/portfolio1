@@ -32,7 +32,7 @@ function formatBalance(balanceWei: bigint | number): string {
  * AnimatePresence for smooth transitions between states.
  */
 export function LiveStateBadge({ programSlug }: LiveStateBadgeProps) {
-  const { status, data, lastUpdated, error } = useLiveState(programSlug);
+  const { status, data, lastUpdated } = useLiveState(programSlug);
   const reduced = useMotionPreference();
 
   return (

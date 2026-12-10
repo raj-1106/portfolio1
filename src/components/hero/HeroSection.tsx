@@ -71,31 +71,43 @@ export function HeroSection() {
 
         <p
           style={{
+            marginTop: '0.5rem',
+            fontSize: '1.1rem',
+            color: 'var(--accent)',
+            fontFamily: 'var(--font-mono)',
+          }}
+        >
+          Blockchain Developer
+        </p>
+
+        <p
+          style={{
             marginTop: '1rem',
             fontSize: '1.1rem',
             color: 'var(--text-secondary)',
-            minHeight: '3.2em', // reserve space, avoid layout shift
+            minHeight: '4.8em', // reserve space, avoid layout shift
           }}
         >
-          <RetryTyping text={taglines[0]} onComplete={() => setLine1Done(true)} />
+          <span className="sr-only">{taglines[0]}</span>
+          <span aria-hidden="true">
+            <RetryTyping text={taglines[0]} onComplete={() => setLine1Done(true)} />
+          </span>
         </p>
 
-        {(line1Done || reducedMotion) && (
-          <motion.p
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            style={{
-              color: 'var(--text-secondary)',
-              fontSize: '0.95rem',
-              marginTop: '0.5rem',
-              maxWidth: '58ch',
-              lineHeight: 1.6,
-            }}
-          >
-            {taglines[1]}
-          </motion.p>
-        )}
+        <motion.p
+          initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: line1Done || reducedMotion ? 1 : 0, y: line1Done || reducedMotion ? 0 : 6 }}
+          transition={reducedMotion ? { duration: 0 } : { duration: 0.4, ease: 'easeOut' }}
+          style={{
+            color: 'var(--text-secondary)',
+            fontSize: '0.95rem',
+            marginTop: '0.5rem',
+            maxWidth: '58ch',
+            lineHeight: 1.6,
+          }}
+        >
+          {taglines[1]}
+        </motion.p>
 
         <HeroNodeFragment />
 

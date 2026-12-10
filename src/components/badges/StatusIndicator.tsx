@@ -1,4 +1,3 @@
-import type { NodeStatus } from '@/lib/types';
 
 interface StatusIndicatorProps {
   status: 'loading' | 'success' | 'error' | 'stale';

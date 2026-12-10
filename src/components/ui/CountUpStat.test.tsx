@@ -18,7 +18,7 @@ class MockIntersectionObserver {
   disconnect = vi.fn();
   unobserve = vi.fn();
 }
-window.IntersectionObserver = MockIntersectionObserver as any;
+window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
 
 describe('CountUpStat', () => {
   it('renders the final value immediately under reduced motion (main case for accessibility)', () => {

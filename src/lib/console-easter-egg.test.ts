@@ -13,11 +13,10 @@ describe('initConsoleEasterEgg', () => {
   it('does nothing when window is undefined, i.e. during SSR (failure case)', () => {
     const spy = vi.spyOn(console, 'log').mockImplementation(() => {});
     const originalWindow = global.window;
-    // @ts-ignore simulating SSR
-    delete (global as any).window;
+    delete (global as { window?: Window }).window;
     initConsoleEasterEgg();
     expect(spy).not.toHaveBeenCalled();
-    (global as any).window = originalWindow;
+    (global as { window?: Window }).window = originalWindow;
     spy.mockRestore();
   });
 });

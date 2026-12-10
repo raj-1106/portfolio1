@@ -1,7 +1,7 @@
 import type { ProjectMeta } from '@/lib/types';
 
 export const taglines: string[] = [
-  "I build smart contracts, then spend an embarrassing amount of time trying to convince them I'm a bad actor. So far I've won twice.",
+  "I build smart contracts, then spend an embarrassing amount of time trying to convince them I'm a bad actor.",
   "Solidity by day, Anchor by later that same day. Hyperledger Fabric whenever a bank asks nicely.",
 ];
 
@@ -37,6 +37,7 @@ export const projects: ProjectMeta[] = [
     description: 'Spending-guard vault for AI agents on X Layer: a policy circuit rules every spend Allowed, Held or Denied, and the vault re-checks the hard limits itself.',
     tags: ['Security', 'AI Agents', 'DeFi'],
     chain: 'evm',
+    chainLabel: 'X Layer',
     techStack: ['Solidity', 'Foundry', 'TapeOut', 'TypeScript', 'Next.js'],
     status: 'live',
     repoUrl: 'https://github.com/raj-1106/Stipend',
@@ -82,12 +83,12 @@ export const projects: ProjectMeta[] = [
   {
     title: 'Lending Protocol',
     slug: 'lending-protocol',
-    results: ['12 integration tests passing', 'unit tests on Pyth price math', 'live devnet liquidation: $74.00/SOL'],
+    results: ['18 mocha tests', 'unit tests on Pyth price math', 'live devnet liquidation: $74.00/SOL'],
     description: 'Collateralized lending with automated liquidation based on real-time oracle price feeds.',
     tags: ['DeFi', 'Lending', 'Liquidation'],
     chain: 'svm',
     techStack: ['Rust', 'Anchor', 'Solana', 'Pyth Oracle'],
-    status: 'live',
+    status: 'in-progress',
     repoUrl: 'https://github.com/raj-1106/lending-protocol',
     diagramType: 'liquidation-flow',
   },
@@ -121,7 +122,7 @@ export const projects: ProjectMeta[] = [
 
 // RPC allowlist — only programs listed here can be fetched via /api/rpc/[program]
 export const rpcAllowlist: Record<string, {
-  chain: 'svm' | 'evm';
+  chain: 'svm';
   programId: string;
   rpcEndpoint: string;
 }> = {

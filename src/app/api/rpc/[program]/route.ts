@@ -9,6 +9,10 @@ import { rpcAllowlist, RPC_CACHE_TTL } from '@/content/config';
  */
 const cache = new Map<string, { data: Record<string, string | number>; cachedAt: number }>();
 
+// Failure backoff: skip upstream fetches for FAILURE_TTL ms after an RPC error.
+const FAILURE_TTL = 10_000;
+const failures = new Map<string, number>();
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ program: string }> },
@@ -16,8 +20,7 @@ export async function GET(
   const { program } = await params;
 
   // Validate against allowlist
-  const config = rpcAllowlist[program];
-  if (!config) {
+  if (!Object.hasOwn(rpcAllowlist, program)) {
     return NextResponse.json(
       {
         status: 'error',
@@ -28,6 +31,7 @@ export async function GET(
       { status: 404 },
     );
   }
+  const config = rpcAllowlist[program];
 
   // Check cache
   const cached = cache.get(program);
@@ -40,38 +44,13 @@ export async function GET(
     });
   }
 
-  try {
-    // Dispatch to correct RPC client based on chain
-    let data: Record<string, string | number>;
-
-    if (config.chain === 'svm') {
-      // Dynamic import to avoid bundling @solana/web3.js on every API call
-      const { fetchSolanaState } = await import('@/lib/solana-rpc');
-      data = await fetchSolanaState(config.programId, config.rpcEndpoint);
-    } else {
-      const { fetchEvmState } = await import('@/lib/evm-rpc');
-      data = await fetchEvmState(config.programId, config.rpcEndpoint);
-    }
-
-    // Update cache
-    const cachedAt = Date.now();
-    cache.set(program, { data, cachedAt });
-
-    return NextResponse.json({
-      status: 'success',
-      data,
-      error: null,
-      cachedAt,
-    });
-  } catch (err) {
-    const errorMessage = err instanceof Error ? err.message : 'RPC fetch failed';
-
-    // Return stale cached data if available
+  // Recent failure: skip the fetch and serve the same bodies as the catch block
+  if (Date.now() - (failures.get(program) ?? 0) < FAILURE_TTL) {
     if (cached) {
       return NextResponse.json({
         status: 'stale',
         data: cached.data,
-        error: errorMessage,
+        error: 'RPC fetch failed',
         cachedAt: cached.cachedAt,
       });
     }
@@ -80,7 +59,47 @@ export async function GET(
       {
         status: 'error',
         data: null,
-        error: errorMessage,
+        error: 'RPC fetch failed',
+        cachedAt: null,
+      },
+      { status: 502 },
+    );
+  }
+
+  try {
+    // Dynamic import to avoid bundling @solana/web3.js on every API call
+    const { fetchSolanaState } = await import('@/lib/solana-rpc');
+    const data = await fetchSolanaState(config.programId, config.rpcEndpoint);
+
+    // Update cache
+    const cachedAt = Date.now();
+    cache.set(program, { data, cachedAt });
+    failures.delete(program);
+
+    return NextResponse.json({
+      status: 'success',
+      data,
+      error: null,
+      cachedAt,
+    });
+  } catch {
+    failures.set(program, Date.now());
+
+    // Return stale cached data if available
+    if (cached) {
+      return NextResponse.json({
+        status: 'stale',
+        data: cached.data,
+        error: 'RPC fetch failed',
+        cachedAt: cached.cachedAt,
+      });
+    }
+
+    return NextResponse.json(
+      {
+        status: 'error',
+        data: null,
+        error: 'RPC fetch failed',
         cachedAt: null,
       },
       { status: 502 },

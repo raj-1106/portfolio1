@@ -8,7 +8,7 @@ export function AboutSection() {
         cross-chain bridging, enterprise systems that need to talk to
         public chains without losing the guarantees either side depends
         on. Outside of that, I build on both SVM and EVM because I like
-        working across the two, not because one's better, they're
+        working across the two, not because one&apos;s better, they&apos;re
         different enough that switching between them keeps things
         interesting.
       </p>
@@ -17,7 +17,7 @@ export function AboutSection() {
         project actually needs around them. Selected as a Martian in the
         BNB Chain Program, and picked up Best UI Design at the Hackvengers
         hackathon for a Web3 game, proof that the systems-first approach
-        doesn't mean the interface gets ignored. Based in Vadodara, India.
+        doesn&apos;t mean the interface gets ignored. Based in Vadodara, India.
       </p>
       
       <div style={{ marginTop: '2rem' }}>

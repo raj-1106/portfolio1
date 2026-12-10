@@ -5,6 +5,7 @@ export interface ProjectMeta {
   tags: string[];
   chain: 'svm' | 'evm' | 'near';
   evmChain?: 'sepolia' | 'mainnet' | 'amoy' | 'monad';
+  chainLabel?: string;
   techStack: string[];
   status: 'live' | 'in-progress' | 'archived' | 'completed';
   liveUrl?: string;
@@ -12,7 +13,7 @@ export interface ProjectMeta {
   results?: string[];
   rpcEndpoint?: string;
   programId?: string;
-  diagramType?: 'liquidation-flow' | 'amm-graph' | 'lp-collateral-cpi' | 'inflation-attack-comparison';
+  diagramType?: 'liquidation-flow';
 }
 
 

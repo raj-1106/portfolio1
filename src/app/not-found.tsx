@@ -36,7 +36,7 @@ export default function NotFound() {
       </h1>
       
       <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', maxWidth: '400px' }}>
-        This route doesn't exist. Unlike your funds, which are always exactly where the smart contract says they are.
+        This route doesn&apos;t exist. Unlike your funds, which are always exactly where the smart contract says they are.
       </p>
 
       <Link
