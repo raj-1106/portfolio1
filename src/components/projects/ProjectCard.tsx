@@ -47,7 +47,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }
 
   return (
-    <motion.div variants={fadeInUp(reduced)} style={{ perspective: '1200px' }}>
+    <motion.div variants={fadeInUp(reduced)} initial="hidden" animate="visible" style={{ perspective: '1200px' }}>
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
